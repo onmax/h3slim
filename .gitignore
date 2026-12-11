@@ -1,0 +1,10 @@
+node_modules
+dist
+.vite-hooks
+.DS_Store
+.cache
+.dist-test-*
+.nuxt
+.nitro
+.output
+.vite-doctor

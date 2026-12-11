@@ -1,0 +1,9 @@
+{
+  "name": "h3slim-fixture-nuxt",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "h3slim": "workspace:*",
+    "nuxt": "catalog:"
+  }
+}

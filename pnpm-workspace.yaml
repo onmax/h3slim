@@ -1,0 +1,33 @@
+packages:
+  - .
+  - test/fixtures/nuxt
+  - test/fixtures/nitro
+
+catalogMode: prefer
+
+catalog:
+  "@nuxt/kit": ^4.7.1
+  "@nuxt/schema": ^4.7.1
+  "@types/node": ^26.6.6
+  esbuild: ^0.28.2
+  glosslint: ^0.2.3
+  h3: ^2.0.8
+  knip: ^6.50.0
+  miniflare: ^4.20260730.0
+  nitro: 3.0.261103-rc
+  nuxt: ^4.7.1
+  publint: ^0.3.25
+  srvx: ^1.0.8
+  tsdown: ^0.23.7
+  tsrs: 0.20.1-ts7.1.0-beta
+  typescript: ^7.0.2
+  vite-plus: ^1.4.0
+
+minimumReleaseAgeExclude:
+  # glosslint checks the words of the README (lint:words); words-with-agents publishes it.
+  - glosslint@0.2.3
+
+allowBuilds:
+  esbuild: true
+  vue-demi: true
+  workerd: true

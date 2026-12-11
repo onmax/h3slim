@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      // The package entries come from tsdown.config.ts. Added here: the tests, which load the built package too.
+      // A `!` marks what `knip --production` uses.
+      "entry": ["test/**/*.test.ts"],
+      "project": ["src/**/*.ts!", "test/**/*.ts"],
+      // Used by the worker, fixture and smoke tests that later units add; nuxt is the optional peer of ./nuxt.
+      "ignoreDependencies": ["esbuild", "miniflare", "nuxt"],
+    },
+    // The fixture apps are built by their own tests, not analysed here.
+    "test/fixtures/*": {
+      "entry": [],
+      "project": [],
+    },
+  },
+  "ignore": ["test/fixtures/**"],
+}

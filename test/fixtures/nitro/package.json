@@ -1,0 +1,9 @@
+{
+  "name": "h3slim-fixture-nitro",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "h3slim": "workspace:*",
+    "nitro": "catalog:"
+  }
+}

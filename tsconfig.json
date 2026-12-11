@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": true,
+    "isolatedDeclarations": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "target": "esnext",
+    "lib": ["esnext"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "paths": {
+      "h3slim": ["./src/index.ts"],
+      "h3slim/core": ["./src/core.ts"],
+      "h3slim/h3": ["./src/h3.ts"],
+      "h3slim/srvx": ["./src/srvx.ts"],
+      "h3slim/nitro": ["./src/nitro.ts"],
+      "h3slim/nitropack": ["./src/nitropack.ts"],
+      "h3slim/nuxt": ["./src/nuxt.ts"]
+    }
+  },
+  "include": ["src", "test", "examples", "*.config.ts"]
+}
