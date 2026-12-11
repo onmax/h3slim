@@ -1,4 +1,4 @@
-import { slim } from "./index.ts";
+import { slim } from "h3slim";
 import type { Slim } from "./types.ts";
 
 /** The part of a nitropack 2 app that the plugin uses. Structural, so h3 v1 is not imported. */

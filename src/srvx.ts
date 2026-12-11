@@ -1,5 +1,5 @@
 import type { ServerMiddleware } from "srvx";
-import { slim } from "./index.ts";
+import { slim } from "h3slim";
 import type { Slim } from "./types.ts";
 
 /** A srvx middleware that compresses and validates the response. */

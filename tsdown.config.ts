@@ -10,21 +10,25 @@ const shared: UserConfig = {
   outputOptions: { comments: false },
 };
 
-// h3slim/core builds alone, so it gets no shared chunk to import and stays a single file.
+// The optional peers and package self-references stay imports so runtime conditions apply.
+const adapterDeps: UserConfig["deps"] = {
+  neverBundle: [/^(h3slim(?:\/|$)|h3(?:\/|$)|srvx(?:\/|$)|nitro(?:\/|$)|nuxt(?:\/|$)|@nuxt\/)/],
+};
+
+// h3slim/core builds alone (zero imports); index builds alone so adapters never pull node:zlib.
 const config: UserConfig[] = defineConfig([
   { ...shared, entry: { core: "src/core.ts" }, clean: true },
+  { ...shared, entry: { index: "src/index.ts" }, clean: false },
   {
     ...shared,
     entry: {
-      index: "src/index.ts",
       h3: "src/h3.ts",
       srvx: "src/srvx.ts",
       nitro: "src/nitro.ts",
       nitropack: "src/nitropack.ts",
       nuxt: "src/nuxt.ts",
     },
-    // The optional peers (h3, srvx, nitro, nuxt, @nuxt/kit) stay imports, never bundled.
-    deps: { neverBundle: [/^(h3|srvx|nitro|nuxt|@nuxt\/)/] },
+    deps: adapterDeps,
     clean: false,
     publint: true,
   },

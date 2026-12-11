@@ -1,5 +1,5 @@
 import type { Middleware } from "h3";
-import { slim } from "./index.ts";
+import { slim } from "h3slim";
 import type { Slim } from "./types.ts";
 
 /** An h3 middleware that compresses and validates the response. */
