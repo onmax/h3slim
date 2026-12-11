@@ -20,3 +20,15 @@ export interface Slim {
   /** Returns the response to send for the request: compressed, validated, or unchanged. */
   respond(request: Request, response: Response): Promise<Response>;
 }
+
+/** Writes one coding, in one shot or as a stream that flushes after every chunk. */
+export interface Codec {
+  encode(bytes: Uint8Array<ArrayBuffer>, level?: number): Promise<Uint8Array<ArrayBuffer>>;
+  stream(level?: number): {
+    readable: ReadableStream<Uint8Array>;
+    writable: WritableStream<Uint8Array<ArrayBuffer>>;
+  };
+}
+
+/** The codecs a runtime can construct. A coding it lacks has no entry. */
+export type CodecRegistry = Partial<Record<Coding, Codec>>;
